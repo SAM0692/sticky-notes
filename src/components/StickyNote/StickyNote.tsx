@@ -1,4 +1,5 @@
 import Note from "@/types/Note";
+import './StickyNote.css';
 
 type StickyNoteProps = {
     note: Note;
@@ -10,28 +11,20 @@ function StickyNote({ note, onDragMouseDown, onResizeMouseDown }: StickyNoteProp
     const { xPosition, yPosition, width, height } = note;
 
     return (
-        <div style={{
-            position: "absolute",
-            left: xPosition,
-            top: yPosition,
-            width: width,
-            height: height,
-            backgroundColor: "#EEF556"
-        }}
+        <div
+            className="sticky-note"
+            style={{
+                left: xPosition,
+                top: yPosition,
+                width: width,
+                height: height
+            }}
             onMouseDown={(event) => onDragMouseDown(event, note)}
         >
             <div>Sticky Note</div>
 
             <div
-                style={{
-                    position: "absolute",
-                    width: "12px",
-                    height: "12px",
-                    bottom: "0",
-                    right: "0",
-                    backgroundColor: "#666",
-                    cursor: "nwse-resize"
-                }}
+                className="resize-handler"
                 onMouseDown={(event) => onResizeMouseDown(event, note)}
             />
         </div>
