@@ -1,11 +1,13 @@
+import Note from "@/types/Note";
+
 type StickyNoteProps = {
-    xPosition: number;
-    yPosition: number;
-    width: number;
-    height: number;
+    note: Note;
+    onMouseDown: (event: React.MouseEvent, note: Note) => void
 }
 
-function StickyNote({ xPosition, yPosition, width, height }: StickyNoteProps) {
+function StickyNote({ note, onMouseDown }: StickyNoteProps) {
+    const { xPosition, yPosition, width, height } = note;
+
     return (
         <div style={{
             position: "absolute",
@@ -15,6 +17,7 @@ function StickyNote({ xPosition, yPosition, width, height }: StickyNoteProps) {
             height: height,
             backgroundColor: "#EEF556"
         }}
+            onMouseDown={(event) => onMouseDown(event, note)}
         >
             Sticky Note
         </div>
