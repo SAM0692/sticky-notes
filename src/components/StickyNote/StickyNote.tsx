@@ -12,6 +12,7 @@ function StickyNote({ note, onDragMouseDown, onResizeMouseDown }: StickyNoteProp
 
     return (
         <div
+            data-testid="sticky-note"
             className="sticky-note"
             style={{
                 left: xPosition,
